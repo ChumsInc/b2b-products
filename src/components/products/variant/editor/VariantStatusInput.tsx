@@ -9,7 +9,7 @@ export default function VariantStatusInput() {
     const {value, updateValue} = useEditorContext<ProductVariant>();
 
     const changeHandler = (ev: ChangeEvent<HTMLInputElement>) => {
-        updateValue({title: ev.target.value});
+        updateValue({status: ev.target.checked});
     }
 
     return (

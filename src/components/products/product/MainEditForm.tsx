@@ -171,9 +171,11 @@ const MainEditForm = () => {
         return null;
     }
 
+    const formKey = `product-${product.keyword}--${product.timestamp}`;
+
     return (
         <ErrorBoundary FallbackComponent={ErrorFallbackComponent}>
-            <Form action={submitHandler} className="mt-3">
+            <Form action={submitHandler} className="mt-3" key={formKey}>
                 <Form.Group as={Row}>
                     <Form.Label column={true} xs={4} lg={3} htmlFor={idProductId}>ID</Form.Label>
                     <Col>

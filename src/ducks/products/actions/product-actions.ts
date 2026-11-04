@@ -6,7 +6,7 @@ import {defaultProduct} from "../utils/product-utils.ts";
 import {selectCurrentProductStatus} from "@/ducks/products/productSlice.ts";
 
 export const loadProduct = createAsyncThunk<Product | null, string>(
-    'value/current/load',
+    'currentProduct/load',
     async (arg) => {
         if (arg === 'new') {
             return {...defaultProduct};
@@ -22,7 +22,7 @@ export const loadProduct = createAsyncThunk<Product | null, string>(
 )
 
 export const saveProduct = createAsyncThunk<Product | null, Product, { state: RootState }>(
-    'value/current/save',
+    'currentProduct/save',
     async (arg) => {
         return await postProduct(arg);
     },
