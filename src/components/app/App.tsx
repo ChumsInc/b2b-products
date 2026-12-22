@@ -18,6 +18,7 @@ import ProductJSON from "../products/product/ProductJSON";
 import ProductEditor from "./ProductEditor";
 import IndexRedirector from "./IndexRedirector";
 import {Alert} from "react-bootstrap";
+import ThemeProvider from "@/hooks/theme/ThemeProvider.tsx";
 
 
 export default function App() {
@@ -29,29 +30,31 @@ export default function App() {
     }, [dispatch]);
 
     return (
-        <Routes>
-            <Route element={<AppContent/>}>
-                <Route index element={<IndexRedirector to="/products"/>}/>
-                <Route path="/products" element={<ProductScreen/>}>
-                    <Route index element={<Navigate to="/products/new" />}/>
-                    <Route path=":keyword" element={<ProductEditor/>}>
-                        <Route index element={<MainEditForm/>}/>
-                        <Route path="main" element={<MainEditForm/>}/>
-                        <Route path="details" element={<ProductDetailsTab/>}/>
-                        <Route path="variant" element={<VariantsTabContent/>}/>
-                        <Route path="variants" element={<VariantsTabContent/>}/>
-                        <Route path="colors" element={<ProductColorsTab/>}/>
-                        <Route path="mix" element={<ProductMixTab/>}/>
-                        <Route path="images" element={<ProductImagesTab/>}/>
-                        <Route path="json" element={<ProductJSON/>}/>
+        <ThemeProvider>
+            <Routes>
+                <Route element={<AppContent/>}>
+                    <Route index element={<IndexRedirector to="/products"/>}/>
+                    <Route path="/products" element={<ProductScreen/>}>
+                        <Route index element={<Navigate to="/products/new" />}/>
+                        <Route path=":keyword" element={<ProductEditor/>}>
+                            <Route index element={<MainEditForm/>}/>
+                            <Route path="main" element={<MainEditForm/>}/>
+                            <Route path="details" element={<ProductDetailsTab/>}/>
+                            <Route path="variant" element={<VariantsTabContent/>}/>
+                            <Route path="variants" element={<VariantsTabContent/>}/>
+                            <Route path="colors" element={<ProductColorsTab/>}/>
+                            <Route path="mix" element={<ProductMixTab/>}/>
+                            <Route path="images" element={<ProductImagesTab/>}/>
+                            <Route path="json" element={<ProductJSON/>}/>
+                        </Route>
                     </Route>
+                    <Route path="/colors" element={<ColorScreen/>}>
+                        <Route path=":code" element={<ColorScreen/>}/>
+                    </Route>
+                    <Route path="/where-used" element={<WhereUsedPage/>}/>
+                    <Route path="*" element={<Alert variant="danger">Page not found</Alert>}/>
                 </Route>
-                <Route path="/colors" element={<ColorScreen/>}>
-                    <Route path=":code" element={<ColorScreen/>}/>
-                </Route>
-                <Route path="/where-used" element={<WhereUsedPage/>}/>
-                <Route path="*" element={<Alert variant="danger">Page not found</Alert>}/>
-            </Route>
-        </Routes>
+            </Routes>
+        </ThemeProvider>
     )
 }

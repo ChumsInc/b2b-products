@@ -2,10 +2,11 @@ import {defineConfig} from 'vite'
 import react from '@vitejs/plugin-react';
 import path from "node:path";
 import process from "node:process";
+import analyzer from "vite-bundle-analyzer";
 
 // https://vite.dev/config/
 export default defineConfig({
-    plugins: [react()],
+    plugins: [react(), analyzer()],
     resolve: {
         conditions: ['module', 'browser', 'production|development', 'import', 'type'],
         alias: {
@@ -19,16 +20,21 @@ export default defineConfig({
             "@/utils": path.resolve(process.cwd(), 'src/utils'),
         }
     },
-    base: "/apps/b2b-products/",
+    base: "./",
     build: {
         manifest: true,
         sourcemap: true,
         rolldownOptions: {
+            input: 'src/index.tsx',
             output: {
                 codeSplitting: {
                     groups: [
-                        {name: 'react', test: /node_modules\/(react|react-dom)\//, priority: 20},
-                        {name: 'vendor', test: /node_modules/},
+                        {name: 'react', test: /node_modules\/(react|react-dom)\//, priority: 50},
+                        {name: 'redux', test: /node_modules\/(redux|@reduxjs)/, priority: 40},
+                        {name: 'codemirror', test: /node_modules\/(@codemirror|@uiw)/, priority: 30},
+                        {name: 'chums', test: /node_modules\/@chumsinc/, priority: 20},
+                        // {name: 'utils', test: /node_modules\/(react-resizable-panels|@dnd-kit)/, priority: 40},
+                        // {name: 'vendor', test: /node_modules/, priority: 10},
                     ]
                 }
             }

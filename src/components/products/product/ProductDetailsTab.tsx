@@ -1,4 +1,4 @@
-import React, {type ChangeEvent, type FormEvent, useId, useState} from 'react';
+import {type ChangeEvent, useId, useState} from 'react';
 import {
     selectCurrentProduct,
     selectCurrentProductSaving,
@@ -6,16 +6,16 @@ import {
     updateProductAdditionalData
 } from "@/ducks/products/productSlice.ts";
 import type {Product, ProductAdditionalData} from "chums-types/b2b";
-import ModalEditor from "../../app/ModalEditor";
 import {saveProduct} from "@/ducks/products/actions/product-actions.ts";
 import {useAppDispatch, useAppSelector} from "@/app/configureStore";
 import CodeEditButton from "./CodeEditButton";
 import {Alert, Col, Form, FormControl, Row} from "react-bootstrap";
 import SpinnerButton from "../../common/SpinnerButton";
 import TextArea from "@/components/common/TextArea";
+import ModalEditor from "@/components/app/ModalEditor.tsx";
 
 const colWidth = 8;
-const ProductDetailsTab: React.FC = () => {
+export default function ProductDetailsTab() {
     const dispatch = useAppDispatch();
     const product = useAppSelector(selectCurrentProduct);
     const saving = useAppSelector(selectCurrentProductSaving);
@@ -31,8 +31,7 @@ const ProductDetailsTab: React.FC = () => {
     const detailsId = useId();
     const priceId = useId();
 
-    const submitHandler = async (ev: FormEvent) => {
-        ev.preventDefault();
+    const submitHandler = async () => {
         if (!product) {
             return;
         }
@@ -82,7 +81,7 @@ const ProductDetailsTab: React.FC = () => {
     }
     return (
         <>
-            <Form onSubmit={submitHandler} className="mt-3">
+            <Form action={submitHandler} className="mt-3">
                 <Form.Group as={Row}>
                     <Form.Label column={true} xs={4} lg={3} htmlFor={nameId}>
                         Formatted Name <small className="bi-code ms-1"/>
@@ -163,5 +162,3 @@ const ProductDetailsTab: React.FC = () => {
         </>
     )
 }
-
-export default ProductDetailsTab;
